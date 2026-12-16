@@ -1,0 +1,5 @@
+
+/* 33.2 풀런 FNS 배치: 3등분, 간격, 높이 및 선택 색상 */
+#timeFields > .speed-code-buttons, #queuedSpeed .speed-code-buttons {display:flex;gap:8px!important;margin:8px 0!important;}
+#timeFields .speed-code-buttons button, #queuedSpeed .speed-code-buttons button {flex:1;min-height:42px!important;border-radius:10px;padding:6px 2px;}
+#timeFields .speed-code-buttons button.active, #queuedSpeed .speed-code-buttons button.active {background:#1678e8!important;color:#202124!important;border:1px solid #64a8ff;}

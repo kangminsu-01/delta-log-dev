@@ -1,0 +1,21 @@
+
+/* Match error-analysis controls; leave selected states intact. */
+/* 33.1 FNS 미선택 상태 및 파트 추가 삭제 버튼 색상 */
+#workoutForm .speed-code-buttons button:not(.active),
+#partFields button[data-remove],
+#partFields button[data-add],
+#partFields button[data-remove-set] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #dedee3 !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 10px;
+  font-family: inherit;
+  font-weight: 500;
+  opacity: 1;
+}
+#partFields button[data-add], #partFields button[data-remove-set] {
+  min-height: 36px;
+  padding: 8px 12px;
+}

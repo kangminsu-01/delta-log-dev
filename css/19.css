@@ -1,0 +1,1 @@
+/* 부분 훈련 세트별 결과 카드 */ .part-result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px;margin:10px 0}.part-set-summary details{margin:10px 0}.part-set-summary .metric{min-width:0}

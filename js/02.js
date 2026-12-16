@@ -1,0 +1,1 @@
+try{const m=deltaDevLocal.getItem('deltaAppearance')||'system';document.documentElement.dataset.theme=m==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m;}catch(e){}

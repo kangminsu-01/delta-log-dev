@@ -1,0 +1,2 @@
+/* 최근 훈련 신규 삭제 버튼 */
+:is(#recentWorkouts,#dlMonths) .recent-delete-button{display:block;width:100%;min-height:44px;margin-top:12px;padding:10px 14px;border:1px solid #a34c50;border-radius:12px;background:#392327;color:#ffb4b4;font-size:14px;font-weight:700;cursor:pointer}

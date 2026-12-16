@@ -1,0 +1,4 @@
+
+/* 3.9.4 데스크톱 사이드바 및 프로필 */
+@media(max-width:499px),(hover:none){.desktop-label{display:none!important}}
+#authGate label,#authGate p,#authGate a,#authGate input{color:var(--text)!important}#authGate a{color:var(--accent)!important}#accountBox{position:relative}#accountBox .account-head{flex-direction:row!important;text-align:left!important;padding-right:20px}#deltaSettingsGear{position:absolute;right:8px;top:8px;width:36px!important;min-height:36px!important;padding:5px!important;margin:0!important}#deltaSettingsGear span:not(:first-child){display:none}#bodyHistory svg{width:100%;height:150px}#bodyHistory input{max-width:100%}

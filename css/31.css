@@ -1,0 +1,4 @@
+
+/* 설정 화면 및 추가 버튼 */
+#profile.settings-open > :not(#deltaSheetHandle):not(#deltaSettings){display:none!important}
+#deltaSettings[hidden]{display:none!important}#deltaSettingsGear{float:right;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:14px;width:44px;height:44px;font-size:25px;margin:8px 0}#deltaSettings h1{font-size:28px}#deltaSyncBadge{border:0;background:var(--card);color:var(--text);border-radius:12px;padding:8px 12px;margin:6px 0;font-size:12px}#deltaSettings .card{margin-top:12px}.delta-add,button.speed-add-button,#partFields button[data-add]{background:#1678e8!important;color:white!important;border-color:#1678e8!important;min-height:40px!important;font-weight:700!important}
