@@ -1,6 +1,6 @@
 # DELTA LOG DEV
 
-개발 전용 환경 · v3.10.0 (기준 v3.9.9)
+개발 전용 환경 · v3.10.1 (기준 v3.10.0)
 
 운영 저장소 delta-log와 별개로 관리한다. 개발 Supabase, 인증 세션, 브라우저 저장 키, 오프라인 캐시를 분리한다.
 
@@ -15,3 +15,10 @@
 
 ## 기본 분리
 CSS와 JS는 기존 실행 순서대로 번호를 부여했다. 기능별 통합은 후속 버전에서 진행한다. 모든 파일을 함께 배포한다.
+
+## 공통 및 데이터베이스 분리
+- js/core/account-state.js: 계정 상태와 저장소
+- js/core/common.js: 공통 DOM, 날짜, 숫자, 데이터 읽기 도구
+- js/core/database.js: Supabase 연결 및 동기화
+- js/core/auth.js: 인증, 회원 관리, 사진, 동기화 이벤트
+- js/04.js: 나머지 기존 기능. classic script 실행 순서 유지.
