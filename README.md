@@ -1,2 +1,14 @@
-# delta-log-dev
-DELTA LOG Development
+# DELTA LOG DEV
+
+개발 전용 환경 · 기준 v3.9.9
+
+운영 저장소 delta-log와 별개로 관리한다. 개발 Supabase, 인증 세션, 브라우저 저장 키, 오프라인 캐시를 분리한다.
+
+## 파일
+- index.html: 앱 본체
+- sw.js: 개발용 오프라인 캐시
+- manifest.json: 개발용 PWA 설정
+- icon-dev-*.png: 개발용 아이콘
+
+## 배포
+압축을 풀고 delta-log-dev 저장소 루트에 파일을 복사한다. GitHub Desktop에서 현재 저장소를 확인한 뒤 Commit, Push origin을 실행한다. Pages 배포 후 개발 URL에서 로그인 및 동기화를 검증한다. 운영 저장소에는 이 파일들을 복사하지 않는다. 비밀번호, 비밀 키, 개인 기록 백업은 공개 저장소에 올리지 않는다.
