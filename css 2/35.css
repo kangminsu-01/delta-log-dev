@@ -1,4 +1,0 @@
-/* 설정 위치 및 관리자 전용 하위 화면 */
-#deltaSettingsGear{float:none;display:flex;align-items:center;gap:12px;width:100%;height:auto;min-height:50px;padding:12px 16px;margin:12px 0 20px;font-size:16px;text-align:left}#deltaSettingsGear span:last-child{margin-left:auto;color:var(--secondary)}#profile.settings-open.admin-open > #deltaAdminScreen:not([hidden]){display:block!important}#deltaAdminEntry{width:100%;text-align:left;min-height:48px;margin:12px 0}#deltaAdminScreen .admin-heading h2{display:none}#deltaAdminScreen #memberList>div{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px;margin:8px 0;color:var(--text)}#deltaAdminScreen button{padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--control);color:var(--text)}
-
-#deltaSettingsGear[hidden],#deltaAdminEntry[hidden],#deltaAdminScreen[hidden]{display:none!important}

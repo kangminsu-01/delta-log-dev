@@ -1,5 +1,0 @@
-
-/* 다크 모드 F/N/S: 미선택 검정, 선택 흰색, 모두 볼드 */
-html[data-theme=dark] #workoutForm .speed-code-buttons button {font-weight:700!important;}
-html[data-theme=dark] #workoutForm .speed-code-buttons button:not(.active) {color:#000!important;-webkit-text-fill-color:#000!important;}
-html[data-theme=dark] #workoutForm .speed-code-buttons button.active {color:#fff!important;-webkit-text-fill-color:#fff!important;}

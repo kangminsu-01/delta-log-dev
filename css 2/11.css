@@ -1,2 +1,0 @@
-/* 개발 환경 식별 배지: 로그인 및 모든 페이지에서 고정 표시 */
-#deltaDevBadge{position:fixed;top:env(safe-area-inset-top,0px);left:50%;transform:translateX(-50%);z-index:2147483647;background:#c2410c;color:white;font:700 10px/18px system-ui,sans-serif;letter-spacing:1px;padding:0 10px;border-radius:0 0 6px 6px;pointer-events:none}dialog[open]::before{content:'DEVELOPMENT';display:block;text-align:center;color:#c2410c;font:700 10px/18px system-ui,sans-serif;letter-spacing:1px;margin-bottom:4px}

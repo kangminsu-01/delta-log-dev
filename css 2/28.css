@@ -1,6 +1,0 @@
-/* 선택 버튼 색상 통일: 월간 버튼과 동일한 파랑, 흰 글씨 */
-#calendarModes button.active,.error-controls button.active,.failure-status-buttons button.active,#runFields button.active,#runFields [data-n].active,#partFields button.active,#partFields .speed-code-buttons button.active,#timeFields .speed-code-buttons button.active,#queuedSpeed .speed-code-buttons button.active,#draftNotice button,.primary{background:#1678e8!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
-/* 하단 프로필 사진: 기존 글라스 내비게이션 유지 */
-body>nav .nav-button[data-page="profile"]{position:relative;display:grid;place-items:center;min-width:0}
-#navAvatar{width:28px;height:28px;object-fit:cover;border-radius:50%;display:block;margin:auto}
-body>nav .nav-button[data-page="profile"].active #navAvatar{outline:2px solid #1678e8;outline-offset:2px}

@@ -1,4 +1,0 @@
-
-/* 캘린더에서 선택된 탭과 날짜만 파란색으로 표시 */
-#calendarModes button.active{background:#1678e8!important;color:#202124!important}
-#calendarGrid .day.selected{background:#ffffff!important;border-color:#1768c7!important;color:#202124!important}

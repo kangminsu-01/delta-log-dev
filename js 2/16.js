@@ -1,1 +1,0 @@
-/* 프로필 뒤로가기 언어 표시 */ (function(){function update(){const ko=document.documentElement.lang==='ko';document.getElementById('profileBackText').textContent=ko?'뒤로':'Back';}update();new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();

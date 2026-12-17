@@ -1,6 +1,0 @@
-body.auth-checking #authForm,body.auth-checking #authLinks{visibility:hidden}/* 임시 훈련 안내: 다크 테마에서 버튼 대비 확보 */
-#draftNotice:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-#draftNotice strong{flex:1 0 100%;color:#f1f5f9}
-#draftNotice button{margin:0!important;flex:1 1 120px;width:auto!important;min-height:44px;padding:10px 12px!important;border:1px solid #3978ce!important;border-radius:10px;background:#1678e8!important;color:#202124!important;font-weight:700;opacity:1!important;-webkit-text-fill-color:#fff!important}
-#draftNotice button:last-child{background:#252b35!important;border-color:#596273!important;color:#f1f5f9!important;-webkit-text-fill-color:#f1f5f9!important}
-#draftNotice button:focus-visible{outline:2px solid #93c5fd;outline-offset:2px}
