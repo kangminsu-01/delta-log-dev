@@ -11,6 +11,7 @@ const stats=document.createElement('div');stats.className='card';stats.innerHTML
 // 버전별 업데이트 안내 (브라우저당 한 번)
 // 업데이트 내역: 언어별 원문을 분리하고 자동 번역 대상에서 제외한다.
 const releaseNotes=[
+ ['3.10.5',['프로필 및 설정 모듈 분리'],['Separate profile and settings modules']],
  ['3.10.4.1',['DEV 관리자 아이디 로그인 지원'],['DEV administrator ID sign-in']],
  ['3.10.4',['통계 및 히트맵 모듈 분리'],['Separate statistics and heatmap modules']],
  ['3.10.3',['캘린더 및 날짜 상세 모듈 분리'],['Separate calendar and day overview modules']],
@@ -64,9 +65,9 @@ const releaseNotes=[
  ['1.37.0',['기간별 훈련 통계','엑셀레이트 및 웨이트 스피드','중량별 통계','업데이트 내역 및 안내'],['Period-based training statistics','Accelerate and weighted speed','Load statistics','Changelog and update notice']]
 ];
 const card=document.createElement('div');card.className='card';card.id='deltaChangelog';card.innerHTML='<details><summary></summary><div class="release-notes"></div></details>';$('profile').append(card);
-const dialog=document.createElement('dialog');dialog.id='deltaUpdate';dialog.innerHTML='<h2>DELTA LOG V3.10.4.1</h2><div class="release-notes"></div><button class="primary" type="button"></button>';document.body.append(dialog);
-function renderReleaseNotes(){const ko=document.documentElement.lang==='ko';const notes=releaseNotes.map(([v,k,e])=>'<details class=release-version><summary>V'+v+'</summary><ul>'+ (ko?k:e).map(t=>'<li>'+t+'</li>').join('')+'</ul></details>').join('');card.querySelector('summary').textContent=(ko?'업데이트 내역':'Changelog')+' · V3.10.4.1';card.querySelector('.release-notes').innerHTML='<details open><summary>GEN 03 · DELTA LOG</summary>'+notes+'</details><details><summary>GEN 02 · KANGPLAYER LOG</summary><p>2026.12.13 이전 / Before rebrand · 상세 이력 미확인 / Unverified history</p></details><details><summary>GEN 01 · ATHLOG</summary><p>2026.12.05 · 상세 이력 미확인 / Unverified history</p></details>';/* 공지는 최신 버전만, 설정의 히스토리는 전체 유지 */const [currentVersion,currentKo,currentEn]=releaseNotes[0];dialog.querySelector('.release-notes').innerHTML='<ul>'+ (ko?currentKo:currentEn).map(t=>'<li>'+t+'</li>').join('')+'</ul>';dialog.querySelector('button').textContent=ko?'확인':'OK';}
+const dialog=document.createElement('dialog');dialog.id='deltaUpdate';dialog.innerHTML='<h2>DELTA LOG V3.10.5</h2><div class="release-notes"></div><button class="primary" type="button"></button>';document.body.append(dialog);
+function renderReleaseNotes(){const ko=document.documentElement.lang==='ko';const notes=releaseNotes.map(([v,k,e])=>'<details class=release-version><summary>V'+v+'</summary><ul>'+ (ko?k:e).map(t=>'<li>'+t+'</li>').join('')+'</ul></details>').join('');card.querySelector('summary').textContent=(ko?'업데이트 내역':'Changelog')+' · V3.10.5';card.querySelector('.release-notes').innerHTML='<details open><summary>GEN 03 · DELTA LOG</summary>'+notes+'</details><details><summary>GEN 02 · KANGPLAYER LOG</summary><p>2026.12.13 이전 / Before rebrand · 상세 이력 미확인 / Unverified history</p></details><details><summary>GEN 01 · ATHLOG</summary><p>2026.12.05 · 상세 이력 미확인 / Unverified history</p></details>';/* 공지는 최신 버전만, 설정의 히스토리는 전체 유지 */const [currentVersion,currentKo,currentEn]=releaseNotes[0];dialog.querySelector('.release-notes').innerHTML='<ul>'+ (ko?currentKo:currentEn).map(t=>'<li>'+t+'</li>').join('')+'</ul>';dialog.querySelector('button').textContent=ko?'확인':'OK';}
 renderReleaseNotes();new MutationObserver(renderReleaseNotes).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-dialog.querySelector('button').onclick=()=>{deltaDevLocal.setItem('deltaSeenVersion','3.10.4.1');dialog.close();};try{if(deltaDevLocal.getItem('deltaSeenVersion')!=='3.10.4.1')dialog.showModal();}catch(e){}
+dialog.querySelector('button').onclick=()=>{deltaDevLocal.setItem('deltaSeenVersion','3.10.5');dialog.close();};try{if(deltaDevLocal.getItem('deltaSeenVersion')!=='3.10.5')dialog.showModal();}catch(e){}
 sync();homeStats();loadStats();
 })();

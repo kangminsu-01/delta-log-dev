@@ -1,2 +1,1 @@
-/* 사진 로드 실패 시 기본 프로필 표시 */
-(()=>{const a=document.getElementById('homeAvatar');if(a)a.addEventListener('error',()=>{a.hidden=true;});})();
+// v3.10.5: js/profile/avatar-fallback.js로 이동. 기존 경로 호환용.

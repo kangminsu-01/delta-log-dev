@@ -1,2 +1,1 @@
-/* 기존 계정 사진을 홈 버튼에 동기화 */
-(function(){const source=document.getElementById('memberAvatar'),fallback=document.getElementById('avatarFallback'),target=document.getElementById('homeAvatar');function update(){target.hidden=source.hidden||!source.getAttribute('src');if(!target.hidden)target.src=source.src;else target.removeAttribute('src');document.getElementById('homeAvatarFallback').textContent=fallback.textContent||'?';}new MutationObserver(update).observe(source,{attributes:true,attributeFilter:['src','hidden']});new MutationObserver(update).observe(fallback,{childList:true,characterData:true,subtree:true});update();})();
+// v3.10.5: js/profile/home-avatar.js로 이동. 기존 경로 호환용.

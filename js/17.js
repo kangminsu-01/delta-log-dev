@@ -1,2 +1,1 @@
-/* 상단과 하단 프로필 사진 동기화 및 기본 아이콘 */
-(function(){const source=document.getElementById('memberAvatar'),target=document.getElementById('navAvatar'),icon=target.parentElement.querySelector('svg');function update(){const has=!source.hidden&&!!source.getAttribute('src');target.hidden=!has;icon.style.display=has?'none':'';if(has)target.src=source.src;else target.removeAttribute('src');}new MutationObserver(update).observe(source,{attributes:true,attributeFilter:['src','hidden']});update();})();
+// v3.10.5: js/profile/avatar-sync.js로 이동. 기존 경로 호환용.
