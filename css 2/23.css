@@ -1,0 +1,3 @@
+
+/* 플라이오 신규 버튼만 기존 다크 UI와 동일한 대비로 적용 */
+#plyoFields .plyo-remove{background:#dedee3;color:#202124;border:1px solid #555;border-radius:10px;min-height:44px;padding:8px 14px;font-weight:700}#plyoFields .plyo-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}#addPlyo{min-height:44px;width:100%;background:#dedee3;color:#202124;border:1px solid #555;border-radius:10px;font-weight:700}#plyoFields .row{grid-template-columns:repeat(2,minmax(0,1fr))}

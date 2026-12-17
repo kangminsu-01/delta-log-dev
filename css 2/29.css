@@ -1,0 +1,9 @@
+
+/* 라이트 모드: 최근 훈련 및 캘린더 상세 기록의 대비 개선 */
+:is(:is(#recentWorkouts,#dlMonths),#dayOverview) .fitness-card {background:#fff;border:1px solid #dedee3;color:#1d1d1f;}
+:is(:is(#recentWorkouts,#dlMonths),#dayOverview) .fitness-card > summary {color:#1d1d1f;}
+:is(:is(#recentWorkouts,#dlMonths),#dayOverview) .recent-info strong,:is(:is(#recentWorkouts,#dlMonths),#dayOverview) .recent-route {color:#1d1d1f;}
+:is(:is(#recentWorkouts,#dlMonths),#dayOverview) .recent-count {color:#1678e8;font-weight:700;}
+:is(:is(#recentWorkouts,#dlMonths),#dayOverview) .recent-meta,:is(#recentWorkouts,#dlMonths) .recent-session > h4,#dayOverview .day-session {color:#66666d;}
+:is(#recentWorkouts,#dlMonths) .recent-day + .recent-day {border-top-color:#c9c9d0;}
+:is(#recentWorkouts,#dlMonths) .recent-session > .fitness-card > summary::after {border-color:#66666d;}

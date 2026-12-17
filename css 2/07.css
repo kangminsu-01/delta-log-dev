@@ -1,0 +1,7 @@
+/* 최근 훈련 선택 삭제 전용 스타일: 기존 버튼은 변경하지 않음 */
+:is(#recentWorkouts,#dlMonths) .recent-bulk-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 16px}
+:is(#recentWorkouts,#dlMonths) .recent-bulk-bar button{min-height:44px;font-size:13px;font-weight:700;color:#202124}
+:is(#recentWorkouts,#dlMonths) .recent-bulk-bar .recent-delete-button{width:auto;margin:0;color:#ffb4b4;flex:1}
+:is(#recentWorkouts,#dlMonths) .recent-bulk-bar button:disabled{opacity:.45;cursor:default}
+:is(#recentWorkouts,#dlMonths) .recent-bulk-check{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;flex-shrink:0}
+:is(#recentWorkouts,#dlMonths) .recent-bulk-check input{width:22px;height:22px;margin:0;accent-color:#60a5fa}

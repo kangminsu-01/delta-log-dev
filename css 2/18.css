@@ -1,0 +1,2 @@
+/* V34.1 최근 훈련 보조 지표: 모바일 줄바꿈 및 글씨 색상 */
+.fitness-card .recent-info{flex:1;min-width:0}.fitness-card .recent-meta{display:block;color:#aaa;font-size:12px;line-height:1.5;margin-top:4px}.fitness-card .recent-meta span{display:inline-block}.fitness-card summary>small{flex-shrink:0;font-size:12px}@media(max-width:480px){.fitness-card summary{gap:8px}.fitness-card .recent-meta{font-size:11px}.fitness-card .recent-info strong{font-size:20px}}

@@ -2,16 +2,22 @@
 function lock(){ $('authForm').hidden=false;$('authLinks').hidden=false;$('approvalActions').hidden=true;epoch++;document.body.classList.remove('authorized');approved=false;activeUser=null;workouts=[];profile={};sleepRecords={};clearTimeout(timer);if(channel){client.removeChannel(channel);channel=null;}dirty=false;conflict=false;stamp=null;}
 // 인증 성공 후 회원 확인이 끝날 때까지 입력창 유지
 async function enter(sessionOverride){if(!client)return message('Connection library unavailable. Reopen online.');lock();document.body.classList.add('auth-checking');const e=epoch;const cachedId=(staySignedIn?deltaDevLocal:deltaDevSession).getItem('deltaOfflineUser');const result=(!navigator.onLine&&cachedId)?{data:{session:{user:{id:cachedId}}}}:sessionOverride?.user?{data:{session:sessionOverride}}:await client.auth.getSession();if(result.error)throw result.error;const session=result.data.session;if(e!==epoch||!session){document.body.classList.remove('auth-checking');return;}document.body.classList.remove('auth-checking');activeUser=session.user;$('authForm').hidden=true;$('authLinks').hidden=true;$('approvalActions').hidden=false;message('Checking membership…');let member;try{if(!navigator.onLine)throw Error('Offline');const r=await client.rpc('register_member');if(r.error)throw r.error;const q=await client.from('members').select('*').eq('user_id',activeUser.id).single();if(q.error)throw q.error;member=q.data;if(e!==epoch)return;if(member.status!=='approved'){deltaDevLocal.removeItem('deltaOfflineUser');deltaDevSession.removeItem('deltaOfflineUser');deltaDevLocal.removeItem(scoped('approved'));return message('Membership status: '+member.status);}deltaDevLocal.setItem(scoped('approved'),JSON.stringify(member));(staySignedIn?deltaDevLocal:deltaDevSession).setItem('deltaOfflineUser',activeUser.id);}catch(err){if(navigator.onLine)return message('Membership check failed: '+err.message);member=JSON.parse(deltaDevLocal.getItem(scoped('approved'))||'null');if(!member||member.status!=='approved')return message('Connect online to verify approval.');}if(e!==epoch)return;approved=true;dirty=deltaDevLocal.getItem(scoped('dirty'))==='1';stamp=JSON.parse(deltaDevLocal.getItem(scoped('stamp'))||'null');refreshData();$('accountName').textContent=member.name;$('avatarFallback').textContent=(member.name||'?').slice(0,1).toUpperCase();$('memberIdentity').textContent=member.team+' · '+member.email;$('removePhoto').hidden=!member.avatar;$('resolveConflict').hidden=!conflict;$('memberAvatar').hidden=!member.avatar;if(member.avatar)$('memberAvatar').src=member.avatar;document.body.classList.add('authorized');openPage('home');$('authForm').hidden=true;$('authLinks').hidden=true;$('adminPanel').hidden=true;if(navigator.onLine){const a=await client.rpc('is_admin');if(e!==epoch)return;$('adminPanel').hidden=!a.data;if(a.data)$('refreshMembers').click();channel=client.channel('training-'+activeUser.id).on('postgres_changes',{event:'*',schema:'public',table:'training_data',filter:'user_id=eq.'+activeUser.id},()=>scheduleSync()).subscribe();}await sync();}
+// DEV 전용 관리자 별칭: 실제 인증과 권한 검사는 기존 Supabase에서 수행한다.
+function deltaDevLoginEmail(value, creating=false){
+ const input=value.trim();
+ return !creating && input.toLowerCase()==='admin' ? 'kangplayer2@naver.com' : input;
+}
+function deltaDevValidEmail(value){const field=document.createElement('input');field.type='email';field.required=true;field.value=value;return field.validity.valid;}
 // 회원가입 및 로그인 이벤트
-$('authToggle').onclick=()=>{signup=!signup;$('signupFields').hidden=!signup;$('authSubmit').textContent=signup?'Create account':'Sign in';$('authToggle').textContent=signup?'Back to sign in':'Create account';$('authPassword').autocomplete=signup?'new-password':'current-password';message(signup?'Create your account.':'Please sign in to your account.');};
+$('authToggle').onclick=()=>{signup=!signup;$('authIdentityLabel').textContent=signup?'Email':'Email or ID';$('authEmail').type=signup?'email':'text';$('authEmail').autocomplete=signup?'email':'username';$('signupFields').hidden=!signup;$('authSubmit').textContent=signup?'Create account':'Sign in';$('authToggle').textContent=signup?'Back to sign in':'Create account';$('authPassword').autocomplete=signup?'new-password':'current-password';message(signup?'Create your account.':'Please sign in to your account.');};
 // 로그인 요청 중 중복 제출 방지 및 오류 안내
 let authBusy=false;
 $('authForm').noValidate=true;
 // 로그인 버튼은 기본 폼 제출 없이 인증 함수만 실행한다.
 async function submitAuthentication(e){
  e.preventDefault(); if(authBusy)return;
- const email=$('authEmail').value.trim(),password=$('authPassword').value;
- if(!email||!$('authEmail').validity.valid||!password)return message('Please check your email and password.');
+ const email=deltaDevLoginEmail($('authEmail').value,signup),password=$('authPassword').value;
+ if(!email||!deltaDevValidEmail(email)||!password)return message('Please check your email and password.');
  if(signup&&password.length<6)return message('Password must be at least 6 characters.');
  if(!client)return message('Connection library unavailable. Reopen online.');
  if(!navigator.onLine)return message('Check your internet connection.');
@@ -32,7 +38,7 @@ async function submitAuthentication(e){
 $('authForm').onsubmit=e=>{e.preventDefault();return submitAuthentication(e);};
 $('authSubmit').onclick=submitAuthentication;
 $('authForm').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();submitAuthentication(e);}});
-$('forgotPassword').onclick=async()=>{const email=$('authEmail').value.trim();if(!email)return message('Enter your email first.');const r=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});message(r.error?.message||'Check your email.');};
+$('forgotPassword').onclick=async()=>{const email=deltaDevLoginEmail($('authEmail').value,signup);if(!deltaDevValidEmail(email))return message('Enter your email first.');const r=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});message(r.error?.message||'Check your email.');};
 async function logout(){if(dirty&&!confirm('Unsynced changes remain on this device. Sign out?'))return;deltaDevLocal.removeItem('deltaOfflineUser');deltaDevSession.removeItem('deltaOfflineUser');lock();await client.auth.signOut({scope:'local'});message('Signed out.');}
 $('gateLogout').onclick=$('accountLogout').onclick=logout;$('retryAuth').onclick=()=>enter().catch(err=>message('Login failed: '+err.message));$('syncNow').onclick=sync;
 // 동기화 충돌 처리 및 회원 관리
