@@ -1,1 +1,1 @@
-try{const m=deltaDevLocal.getItem('deltaAppearance')||'system';document.documentElement.dataset.theme=m==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m;}catch(e){}
+/* v3.10.6: js/design/initial-theme.js로 이동. 기존 경로 호환용. */
